@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Портфолио художницы Наташи Новиковой">
+  <title>Наташа Новикова — Портфолио</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <filter id="note-paper" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feColorMatrix in="SourceGraphic" type="saturate" values="0"/>
+        <feGaussianBlur stdDeviation="0.85" result="tone"/>
+        <feTurbulence type="fractalNoise" baseFrequency=".83" numOctaves="3" seed="12"/>
+        <feColorMatrix values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1" result="grain"/>
+        <!-- Break the tonal threshold with paper grain. -->
+        <feComposite in="tone" in2="grain" operator="arithmetic" k2="10" k3="2.2" k4="-5.5" result="mask"/>
+        <feGaussianBlur in="mask" stdDeviation=".65" result="heightMap"/>
+        <feOffset in="heightMap" dx="1.5" dy="1.5" result="shifted"/>
+        <feComposite in="heightMap" in2="shifted" operator="arithmetic" k2=".85" k3="-.85" k4=".5" result="relief"/>
+        <feComposite in="mask" in2="grain" operator="arithmetic" k2=".71" k3=".45" k4="-.10" result="paper"/>
+        <feComposite in="paper" in2="relief" operator="arithmetic" k2="1" k3=".85" k4="-.425" result="print"/>
+        <feComposite in="print" in2="SourceGraphic" operator="in"/>
+      </filter>
+    </defs>
+  </svg>
+  <header>
+    <h1 id="name">Наташа Новикова</h1>
+    <p id="bio">Я молодая современная художница из Москвы. Пишу людей яркими красками. Мне нравится, как один жест или наклон головы может рассказать о человеке целую историю.</p>
+    <div class="home-contacts">
+      <span class="home-email">E-mail</span>
+      <span>Instagram</span>
+      <span>Telegram</span>
+    </div>
+  </header>
+
+  <main id="home">
+    <div class="home-carousel">
+      <div class="home-covers"></div>
+    </div>
+    <a class="home-project" hidden></a>
+    <div class="home-indicators" role="group" aria-label="Projects"></div>
+  </main>
+
+  <section class="project-view" aria-labelledby="project-title" hidden>
+    <a class="project-back back-to-main" href="#main">Back to main</a>
+    <div class="project-details">
+      <h1 class="project-title" id="project-title"></h1>
+      <p class="project-description" lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.</p>
+    </div>
+    <div class="project-gallery" role="region" aria-label="Project images"></div>
+    <nav class="project-ring" aria-label="Работы"></nav>
+  </section>
+
+  <section class="info-view" hidden>
+    <a class="back-to-main" href="#main">Back to main</a>
+    <p class="about-copy">Наташа Новикова — художница.</p>
+  </section>
+
+  <section class="index-view" aria-label="Index" hidden>
+    <div class="index-copy">
+      <a class="back-to-main" href="#main">Back to main</a>
+      <ol class="index-list" role="list"></ol>
+    </div>
+    <div class="index-preview"></div>
+  </section>
+
+  <footer>
+    <nav aria-label="Portfolio">
+      <a href="#index" id="nav-index">Index</a>
+      <a href="#about" id="nav-about">About</a>
+    </nav>
+    <button id="language" type="button" aria-label="Switch to Russian">Ru</button>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
